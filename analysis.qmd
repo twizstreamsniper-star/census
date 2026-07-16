@@ -125,3 +125,51 @@ edu_state |>
   )
 ```
 
+```{r}
+#| message: false
+#| cache: true
+if (nzchar(api_key) && api_key != "YOUR-KEY-HERE") {
+  age_ca <- get_acs(
+    geography = "county",
+    state = "CA",
+    variables = c(
+      "B01002_001",
+      "B01003_001"
+    ),
+    year = 2020,
+    survey = "acs5",
+    geometry = FALSE,
+    key = api_key
+  )
+} else {
+  age_ca <- tibble::tibble(
+    GEOID = character(),
+    NAME = character(),
+    variable = character(),
+    estimate = numeric(),
+    moe = numeric()
+  )
+}
+```
+
+```{r}
+age_ca |>
+  select(GEOID, NAME, variable, estimate) |>
+  pivot_wider(
+    names_from = variable,
+    values_from = estimate,
+    names_prefix = ""
+  ) |>
+  rename(
+    median_age = B01002_001,
+    population = B01003_001
+  ) |>
+  ggplot(aes(x = median_age)) +
+  geom_histogram(bins = 20, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of Median Age Across California Counties",
+    x = "Median age",
+    y = "Number of counties"
+  ) +
+  theme_minimal()
+```

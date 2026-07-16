@@ -91,6 +91,21 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There were 2 warnings in `summarise()`.
+The first warning was:
+ℹ In argument: `min_estimate = min(estimate, na.rm = TRUE)`.
+Caused by warning in `min()`:
+! no non-missing arguments to min; returning Inf
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 1 remaining warning.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 4
+# ℹ 4 variables: variable &lt;chr&gt;, n &lt;int&gt;, min_estimate &lt;dbl&gt;,
+#   max_estimate &lt;dbl&gt;</code></pre>
+</div>
+</div>
 
 </main>
 <!-- /main column -->
